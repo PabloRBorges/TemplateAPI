@@ -1,0 +1,250 @@
+/* ===========================================
+   TemplateAPI Health Checks UI - Tema Moderno
+   =========================================== */
+
+:root {
+    --primary-color: #2563eb;
+    --primary-dark: #1d4ed8;
+    --success-color: #10b981;
+    --warning-color: #f59e0b;
+    --danger-color: #ef4444;
+    --dark-bg: #1f2937;
+    --darker-bg: #111827;
+    --light-text: #f9fafb;
+    --gray-text: #9ca3af;
+    --border-color: #374151;
+}
+
+/* Container principal */
+.health-ui {
+    background: linear-gradient(135deg, var(--darker-bg) 0%, var(--dark-bg) 100%) !important;
+    color: var(--light-text) !important;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif !important;
+    min-height: 100vh !important;
+}
+
+/* Header personalizado */
+.health-ui .navbar,
+.health-ui .card-header,
+.health-ui .bg-primary {
+    background: linear-gradient(90deg, var(--primary-color) 0%, var(--primary-dark) 100%) !important;
+    border: none !important;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1) !important;
+}
+
+/* Logo/Título */
+.health-ui .navbar-brand::before {
+    content: "🏥 ";
+    font-size: 1.5em;
+    margin-right: 8px;
+}
+
+.health-ui .navbar-brand {
+    font-weight: 700 !important;
+    font-size: 1.25rem !important;
+    color: var(--light-text) !important;
+}
+
+/* Cards e containers */
+.health-ui .card {
+    background-color: var(--dark-bg) !important;
+    border: 1px solid var(--border-color) !important;
+    border-radius: 12px !important;
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05) !important;
+    margin-bottom: 1.5rem !important;
+}
+
+.health-ui .card-body {
+    padding: 1.5rem !important;
+}
+
+/* Status indicators com animações */
+.health-ui .badge {
+    font-size: 0.875rem !important;
+    font-weight: 600 !important;
+    padding: 0.5rem 1rem !important;
+    border-radius: 9999px !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.05em !important;
+    animation: pulse 2s infinite !important;
+}
+
+/* Status Healthy */
+.health-ui .badge-success,
+.health-ui .bg-success {
+    background: linear-gradient(45deg, var(--success-color), #059669) !important;
+    color: white !important;
+    box-shadow: 0 0 20px rgba(16, 185, 129, 0.3) !important;
+}
+
+/* Status Unhealthy */
+.health-ui .badge-danger,
+.health-ui .bg-danger {
+    background: linear-gradient(45deg, var(--danger-color), #dc2626) !important;
+    color: white !important;
+    box-shadow: 0 0 20px rgba(239, 68, 68, 0.3) !important;
+}
+
+/* Status Degraded */
+.health-ui .badge-warning,
+.health-ui .bg-warning {
+    background: linear-gradient(45deg, var(--warning-color), #d97706) !important;
+    color: white !important;
+    box-shadow: 0 0 20px rgba(245, 158, 11, 0.3) !important;
+}
+
+/* Texto e links */
+.health-ui .text-muted {
+    color: var(--gray-text) !important;
+}
+
+.health-ui a {
+    color: var(--primary-color) !important;
+    text-decoration: none !important;
+    transition: all 0.3s ease !important;
+}
+
+.health-ui a:hover {
+    color: var(--primary-dark) !important;
+    text-shadow: 0 0 8px rgba(37, 99, 235, 0.5) !important;
+}
+
+/* Tabelas */
+.health-ui .table {
+    color: var(--light-text) !important;
+    background-color: transparent !important;
+}
+
+.health-ui .table th {
+    border-color: var(--border-color) !important;
+    background-color: var(--darker-bg) !important;
+    font-weight: 600 !important;
+    text-transform: uppercase !important;
+    font-size: 0.875rem !important;
+    letter-spacing: 0.05em !important;
+}
+
+.health-ui .table td {
+    border-color: var(--border-color) !important;
+    vertical-align: middle !important;
+}
+
+/* Botões */
+.health-ui .btn {
+    border-radius: 8px !important;
+    font-weight: 600 !important;
+    padding: 0.75rem 1.5rem !important;
+    transition: all 0.3s ease !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.05em !important;
+}
+
+.health-ui .btn-primary {
+    background: linear-gradient(45deg, var(--primary-color), var(--primary-dark)) !important;
+    border: none !important;
+    box-shadow: 0 4px 14px 0 rgba(37, 99, 235, 0.39) !important;
+}
+
+.health-ui .btn-primary:hover {
+    transform: translateY(-2px) !important;
+    box-shadow: 0 6px 20px 0 rgba(37, 99, 235, 0.5) !important;
+}
+
+/* Loading spinner personalizado */
+.health-ui .spinner-border {
+    color: var(--primary-color) !important;
+    animation: spin 1s linear infinite !important;
+}
+
+/* Responsividade */
+@media (max-width: 768px) {
+    .health-ui .card {
+        margin: 0.5rem !important;
+        border-radius: 8px !important;
+    }
+    
+    .health-ui .card-body {
+        padding: 1rem !important;
+    }
+}
+
+/* Animações personalizadas */
+@keyframes pulse {
+    0%, 100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.8;
+    }
+}
+
+@keyframes spin {
+    0% {
+        transform: rotate(0deg);
+    }
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+/* Efeito de entrada suave */
+.health-ui .card {
+    animation: fadeInUp 0.5s ease-out !important;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Footer personalizado */
+.health-ui .footer {
+    background-color: var(--darker-bg) !important;
+    border-top: 1px solid var(--border-color) !important;
+    color: var(--gray-text) !important;
+    text-align: center !important;
+    padding: 1rem !important;
+    margin-top: 2rem !important;
+}
+
+/* Scrollbar personalizada */
+.health-ui ::-webkit-scrollbar {
+    width: 8px;
+}
+
+.health-ui ::-webkit-scrollbar-track {
+    background: var(--darker-bg);
+}
+
+.health-ui ::-webkit-scrollbar-thumb {
+    background: var(--primary-color);
+    border-radius: 4px;
+}
+
+.health-ui ::-webkit-scrollbar-thumb:hover {
+    background: var(--primary-dark);
+}
+
+/* Status icons */
+.health-ui .badge::before {
+    margin-right: 0.5rem;
+    font-size: 1em;
+}
+
+.health-ui .badge-success::before {
+    content: "✅";
+}
+
+.health-ui .badge-danger::before {
+    content: "❌";
+}
+
+.health-ui .badge-warning::before {
+    content: "⚠️";
+}

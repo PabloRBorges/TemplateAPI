@@ -1,0 +1,82 @@
+{
+  "Serilog": {
+    "Using": [
+      "Serilog.Sinks.Console", 
+      "Serilog.Sinks.File", 
+      "Serilog.Sinks.Elasticsearch",
+      "Serilog.Enrichers.Environment",
+      "Serilog.Enrichers.Process",
+      "Serilog.Enrichers.Thread"
+    ],
+    "MinimumLevel": {
+      "Default": "Information",
+      "Override": {
+        "Microsoft": "Warning",
+        "Microsoft.Hosting.Lifetime": "Information",
+        "Microsoft.EntityFrameworkCore": "Information",
+        "System": "Warning",
+        "Microsoft.AspNetCore": "Information"
+      }
+    },
+    "WriteTo": [
+      {
+        "Name": "Console",
+        "Args": {
+          "outputTemplate": "[{Timestamp:HH:mm:ss} {Level:u3}] {Message:lj} {Properties:j}{NewLine}{Exception}",
+          "theme": "Serilog.Sinks.SystemConsole.Themes.AnsiConsoleTheme::Code, Serilog.Sinks.Console"
+        }
+      },
+      {
+        "Name": "File",
+        "Args": {
+          "path": "logs/templateapi-.txt",
+          "rollingInterval": "Day",
+          "outputTemplate": "[{Timestamp:yyyy-MM-dd HH:mm:ss.fff zzz} {Level:u3}] {Message:lj} {Properties:j}{NewLine}{Exception}",
+          "retainedFileCountLimit": 30
+        }
+      },
+      {
+        "Name": "File",
+        "Args": {
+          "path": "logs/templateapi-structured-.json",
+          "rollingInterval": "Day",
+          "formatter": "Serilog.Formatting.Compact.CompactJsonFormatter, Serilog.Formatting.Compact",
+          "retainedFileCountLimit": 30
+        }
+      },
+      {
+        "Name": "Elasticsearch",
+        "Args": {
+          "nodeUris": "http://localhost:9200",
+          "indexFormat": "templateapi-logs-{0:yyyy.MM.dd}",
+          "autoRegisterTemplate": true,
+          "autoRegisterTemplateVersion": "ESv7",
+          "templateName": "templateapi-logs",
+          "templateCustomSettings": {
+            "index.number_of_shards": 1,
+            "index.number_of_replicas": 0,
+            "index.refresh_interval": "5s"
+          },
+          "bufferBaseFilename": "logs/elasticsearch-buffer",
+          "bufferFileSizeLimitBytes": 10485760,
+          "bufferLogShippingInterval": 5000,
+          "connectionTimeout": 5000,
+          "emitEventFailure": "WriteToSelfLog",
+          "failureCallback": "TemplateAPI.Infrastructure.Logging.ElasticsearchFailureCallback::Callback, TemplateAPI.Infrastructure"
+        }
+      }
+    ],
+    "Enrich": [
+      "FromLogContext", 
+      "WithMachineName", 
+      "WithThreadId",
+      "WithProcessId",
+      "WithEnvironmentName",
+      "TemplateAPI.Infrastructure.Logging.ApplicationEnricher, TemplateAPI.Infrastructure"
+    ],
+    "Properties": {
+      "Application": "TemplateAPI",
+      "Version": "1.0.0"
+    }
+  }
+}

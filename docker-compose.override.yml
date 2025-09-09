@@ -1,0 +1,11 @@
+version: '3.8'
+
+services:
+  templateapi:
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - ASPNETCORE_URLS=https://+:443;http://+:80
+      - ASPNETCORE_Kestrel__Certificates__Default__Password=templateapi
+      - ASPNETCORE_Kestrel__Certificates__Default__Path=/https/templateapi.pfx
+    volumes:
+      - ~/.aspnet/https:/https:ro

@@ -1,0 +1,52 @@
+version: '3.8'
+
+services:
+  # SQL Server Database para desenvolvimento
+  sqlserver-dev:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    container_name: templateapi_sqlserver_dev
+    environment:
+      - ACCEPT_EULA=Y
+      - SA_PASSWORD=TemplateAPI@123
+      - MSSQL_PID=Express
+    ports:
+      - "1433:1433"
+    volumes:
+      - sqlserver_dev_data:/var/opt/mssql
+    networks:
+      - templateapi_dev_network
+
+  # RabbitMQ Message Broker para desenvolvimento
+  rabbitmq-dev:
+    image: rabbitmq:3-management
+    container_name: templateapi_rabbitmq_dev
+    environment:
+      - RABBITMQ_DEFAULT_USER=guest
+      - RABBITMQ_DEFAULT_PASS=guest
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+    volumes:
+      - rabbitmq_dev_data:/var/lib/rabbitmq
+    networks:
+      - templateapi_dev_network
+
+  # Redis para cache (opcional)
+  redis-dev:
+    image: redis:7-alpine
+    container_name: templateapi_redis_dev
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_dev_data:/data
+    networks:
+      - templateapi_dev_network
+
+volumes:
+  sqlserver_dev_data:
+  rabbitmq_dev_data:
+  redis_dev_data:
+
+networks:
+  templateapi_dev_network:
+    driver: bridge
